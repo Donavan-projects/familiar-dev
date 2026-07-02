@@ -31,6 +31,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "shortDescription": "Un compagnon IA qui révèle tes angles morts",
+    "longDescription": "Familiar est une app desktop qui agit comme un compagnon cognitif. Selon le profil choisi, il reflète tes idées et décisions sous l'angle de ce que tu évites systématiquement.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -39,5 +41,5 @@
       "icons/icon.ico"
     ],
     "resources": ["icons/tray/*"]
-  }
+}
 }
