@@ -236,7 +236,7 @@ export default function App() {
             </div>
             <div style={apiRight}>
               <p style={apiDesc}>
-                Un familier qui ne valide pas — il retourne.<br />
+                Un familier qui ne valide pas, il retourne.<br />
                 Deux ou trois échanges. Une vérité que tu évitais.
               </p>
               <label style={fieldLabel}>Clé API Anthropic</label>

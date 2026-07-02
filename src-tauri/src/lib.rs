@@ -1,6 +1,6 @@
 use tauri::{
     Manager,
-    tray::{TrayIconBuilder, TrayIconEvent, TrayIconId},
+    tray::{TrayIconBuilder, TrayIconEvent, TrayIconId, MouseButton, MouseButtonState},
 };
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, ShortcutState, Shortcut};
 use tauri_plugin_store::StoreExt;
@@ -126,7 +126,7 @@ Puis une seule phrase qui nomme la consequence a long terme que l'utilisateur ev
 Puis une seule question courte et tranchante qui l'oblige a se positionner face a cet horizon.
 Pas de conseil. Pas de validation.
 Pas de markdown. Pas de tirets. Texte brut uniquement.
-Maximum 4 lignes au total (ligne ETAT non comptee).
+Maximum 3 lignes au total (ligne ETAT non comptee).
 
 Si la demande est utilitaire, code, recherche, redaction, calcul,
 ou tout ce qui n'a pas d'enjeu decisionnel personnel, reponds uniquement :
@@ -374,17 +374,21 @@ pub fn run() {
                     }
                 })
                 .on_tray_icon_event(|tray: &tauri::tray::TrayIcon, event| {
-                    if let TrayIconEvent::Click { .. } = event {
-                        let app = tray.app_handle();
-                        if let Some(window) = app.get_webview_window("main") {
-                            if window.is_visible().unwrap_or(false) {
-                                hide_familiar(app);
-                            } else {
-                                show_familiar(app);
-                            }
-                        }
-                    }
-                })
+    if let TrayIconEvent::Click {
+        button: MouseButton::Left,
+        button_state: MouseButtonState::Up,
+        ..
+    } = event {
+        let app = tray.app_handle();
+        if let Some(window) = app.get_webview_window("main") {
+            if window.is_visible().unwrap_or(false) {
+                hide_familiar(app);
+            } else {
+                show_familiar(app);
+            }
+        }
+    }
+})
                 .build(app)?;
 
             // ── Raccourci global Ctrl+Shift+F ──────────────────────────────
