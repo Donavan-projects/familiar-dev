@@ -4,7 +4,7 @@
 
 Un compagnon IA fantasy qui vit sur le desktop. Pas un assistant. Pas un oracle. Un miroir cognitif, l'incarnation de ta façon de penser, retournée vers toi pour te poser la question que tu t'évites.
 
-![Familiar.dev — Dragon](assets/screenshot_dragon.png)
+![Familiar.dev — Dragon](assets/screenshot_Dragon.png)
 
 ---
 
