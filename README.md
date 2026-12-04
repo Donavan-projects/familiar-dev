@@ -4,7 +4,7 @@
 
 Un compagnon IA fantasy qui vit sur le desktop. Pas un assistant. Pas un oracle. Un miroir cognitif, l'incarnation de ta façon de penser, retournée vers toi pour te poser la question que tu t'évites.
 
-![Familiar.dev — Dragon](assets/screenshot_Dragon.png)
+![Familiar.dev — Dragon](assets/screenshot_dragon.png)
 
 ---
 
@@ -72,6 +72,14 @@ Familiar.dev utilise Claude Haiku via l'API Anthropic. Tu as besoin d'une clé A
 - **Invocation intentionnelle** — pas de surveillance passive, un geste délibéré
 - **Données 100% locales** — rien ne quitte ta machine sauf les prompts vers l'API Anthropic
 - **Humain toujours décideur** — aucune automatisation, aucune action à ta place
+
+---
+
+## Architecture
+
+![Architecture de Familiar : raccourci global, rituel d'alignement, dialogue, appel à Claude Haiku 4.5 et stockage local](assets/architecture.png)
+
+L'interface React gère le rituel d'alignement, le dialogue et l'animation du familier. Le cœur Rust gère le raccourci global, l'icône de notification et l'appel à l'API Anthropic. La clé API, le familier attribué et les 5 derniers échanges sont enregistrés dans un fichier JSON local, `familiar.json` ; ces échanges sont joints au prompt à chaque appel.
 
 ---
 
